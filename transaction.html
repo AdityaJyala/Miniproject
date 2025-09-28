@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title >Transactions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #0a0a0a;
+      color: white;
+      background-image: url("https://images.unsplash.com/photo-1605478185737-99ae313e940c?q=80&w=3000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 250px;
+      background: #2c3e50;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .sidebar h2 {
+      margin: 0 0 20px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      margin: 10px 0;
+      display: block;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .sidebar a:hover {
+      background: #34495e;
+    }
+    .main {
+      flex-grow: 1;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      color: #2c3e50;
+    }
+    table th, table td {
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #ccc;
+    }
+    table th {
+      background-color: #34495e;
+      color: white;
+    }
+    .download-button {
+      background-color: #16a085;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .download-button:hover {
+      background-color: #138f74;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Expense Tracker</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transaction.html">Transactions</a>
+      <a href="newtrip.html">New Trip</a>
+      <a href="wallet.html">Wallet</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="main">
+      <div class="header">
+        <h1 style="color:black">Transactions</h1>
+        <button class="download-button" id="download-pdf">Download PDF</button>
+      </div>
+      <table id="transaction-table">
+        <thead>
+          <tr>
+            <th>Transaction Type</th>
+            <th>Amount</th>
+            <th>Details</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    
+    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+   
+    function renderTransactions() {
+      const tableBody = document.querySelector("#transaction-table tbody");
+      tableBody.innerHTML = ""; 
+      transactions.forEach((transaction) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${transaction.type}</td>
+          <td>₹${transaction.amount}</td>
+          <td>${transaction.details || "N/A"}</td>
+          <td>${transaction.date}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    
+    async function generatePDF() {
+      const { jsPDF } = window.jspdf; 
+      const doc = new jsPDF();
+
+      doc.text("Transaction List", 10, 10);
+
+      const tableRows = transactions.map((transaction) => [
+        transaction.type,
+        `₹${transaction.amount}`,
+        transaction.details || "N/A",
+        transaction.date,
+      ]);
+
+      doc.autoTable({
+        head: [["Transaction Type", "Amount", "Details", "Date"]],
+        body: tableRows,
+        startY: 20,
+      });
+
+      doc.save("transactions.pdf");
+    }
+
+
+    document.getElementById("download-pdf").addEventListener("click", generatePDF);
+
+    renderTransactions();
+  </script>
+</body>
+</html>

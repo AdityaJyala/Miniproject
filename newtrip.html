@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Bill Splitter</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --success: #27ae60;
+      --danger: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --gray: #95a5a6;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url("https://images.unsplash.com/photo-1668681919287-7367677cdc4c?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 30px 20px;
+      border-radius: 10px 10px 0 0;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    header h1 i {
+      font-size: 1.8rem;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-icon i {
+      position: absolute;
+      left: 15px;
+      color: var(--gray);
+    }
+
+    .input-with-icon input {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-with-icon input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background-color: var(--secondary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #219653;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--gray);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #7f8c8d;
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .user-inputs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .user-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .user-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #3498db, #2c3e50);
+      color: white;
+      text-align: center;
+    }
+
+    .result-title {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .result-amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .bill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .bill-item:last-child {
+      border-bottom: none;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .user-upi {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .payment-button {
+      background-color: var(--success);
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .payment-button:hover {
+      background-color: #219653;
+      transform: translateY(-2px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .actions {
+        flex-direction: column;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .result-amount {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-receipt"></i> Professional Bill Splitter</h1>
+      <p>Split expenses easily and fairly with your group</p>
+    </header>
+    
+    <div class="card">
+      <h2 class="section-title"><i class="fas fa-calculator"></i> Bill Information</h2>
+      <div class="form-group">
+        <label for="total-bill">Total Bill Amount</label>
+        <div class="input-with-icon">
+          <i class="fas fa-rupee-sign"></i>
+          <input type="number" id="total-bill" placeholder="Enter total bill amount" min="0" step="0.01">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="num-users">Number of People</label>
+        <div class="input-with-icon">
+          <i class="fas fa-users"></i>
+          <input type="number" id="num-users" placeholder="Enter number of people" min="1">
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" onclick="addUsers()">
+        <i class="fas fa-user-plus"></i> Add People
+      </button>
+    </div>
+    
+    <div class="card" id="user-inputs-container" style="display: none;">
+      <h2 class="section-title"><i class="fas fa-users"></i> People Details</h2>
+      <div id="user-inputs" class="user-inputs"></div>
+      
+      <div class="actions">
+        <button class="btn btn-success" onclick="calculateSplit()">
+          <i class="fas fa-calculator"></i> Calculate Split
+        </button>
+        <button class="btn btn-secondary" onclick="resetForm()">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+      </div>
+    </div>
+    
+    <div class="card result-card" id="result" style="display: none;">
+      <div class="result-title">Each Person Owes</div>
+      <div class="result-amount" id="per-person-amount">₹0.00</div>
+      
+      <h3 style="margin-bottom: 15px;">Payment Details</h3>
+      <div id="payment-details"></div>
+    </div>
+    
+    <footer>
+      <p>Professional Bill Splitter &copy; 2023 | Fair Expense Sharing</p>
+    </footer>
+  </div>
+
+  <script>
+    function addUsers() {
+      const userInputsContainer = document.getElementById('user-inputs-container');
+      const userInputsDiv = document.getElementById('user-inputs');
+      userInputsDiv.innerHTML = '';
+      
+      const totalBill = document.getElementById('total-bill').value;
+      const numUsers = document.getElementById('num-users').value;
+
+      if (!totalBill || totalBill <= 0) {
+        alert('Please enter a valid bill amount.');
+        return;
+      }
+
+      if (!numUsers || numUsers <= 0) {
+        alert('Please enter a valid number of people.');
+        return;
+      }
+
+      for (let i = 1; i <= numUsers; i++) {
+        const userCard = document.createElement('div');
+        userCard.className = 'user-card';
+        userCard.innerHTML = `
+          <h3>Person ${i}</h3>
+          <div class="form-group">
+            <label for="user-${i}">Name</label>
+            <div class="input-with-icon">
+              <i class="fas fa-user"></i>
+              <input type="text" id="user-${i}" placeholder="Enter name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="upi-${i}">UPI ID</label>
+            <div class="input-with-icon">
+              <i class="fas fa-qrcode"></i>
+              <input type="text" id="upi-${i}" placeholder="Enter UPI ID">
+            </div>
+          </div>
+        `;
+        userInputsDiv.appendChild(userCard);
+      }
+
+      userInputsContainer.style.display = 'block';
+    }
+
+    function calculateSplit() {
+      const totalBill = parseFloat(document.getElementById('total-bill').value);
+      const numUsers = parseInt(document.getElementById('num-users').value);
+
+      if (!totalBill || totalBill <= 0 || !numUsers || numUsers <= 0) {
+        alert('Please enter valid inputs.');
+        return;
+      }
+
+      const perPersonAmount = (totalBill / numUsers).toFixed(2);
+      const resultDiv = document.getElementById('result');
+      const perPersonAmountDiv = document.getElementById('per-person-amount');
+      const paymentDetailsDiv = document.getElementById('payment-details');
+      
+      perPersonAmountDiv.textContent = `₹${perPersonAmount}`;
+      
+      let paymentHTML = '';
+      let allValid = true;
+      
+      for (let i = 1; i <= numUsers; i++) {
+        const userName = document.getElementById(`user-${i}`).value || `Person ${i}`;
+        const upiID = document.getElementById(`upi-${i}`).value;
+
+        if (!upiID) {
+          alert(`Please enter UPI ID for ${userName}`);
+          allValid = false;
+          break;
+        }
+
+        const paymentLink = `upi://pay?pa=${encodeURIComponent(upiID)}&pn=${encodeURIComponent(userName)}&am=${perPersonAmount}&cu=INR`;
+
+        paymentHTML += `
+          <div class="bill-item">
+            <div class="user-info">
+              <div class="user-name">${userName}</div>
+              <div class="user-upi">${upiID}</div>
+            </div>
+            <a href="${paymentLink}" target="_blank" class="payment-button">
+              <i class="fas fa-paper-plane"></i> Pay ₹${perPersonAmount}
+            </a>
+          </div>
+        `;
+      }
+      
+      if (allValid) {
+        paymentDetailsDiv.innerHTML = paymentHTML;
+        resultDiv.style.display = 'block';
+        
+        // Scroll to results
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('total-bill').value = '';
+      document.getElementById('num-users').value = '';
+      document.getElementById('user-inputs').innerHTML = '';
+      document.getElementById('user-inputs-container').style.display = 'none';
+      document.getElementById('result').style.display = 'none';
+    }
+
+    // Add sample data for demonstration
+    function addSampleData() {
+      document.getElementById('total-bill').value = '2500';
+      document.getElementById('num-users').value = '4';
+      addUsers();
+      
+      // Set sample user data after a short delay to allow DOM to update
+      setTimeout(() => {
+        document.getElementById('user-1').value = 'Alice Johnson';
+        document.getElementById('upi-1').value = 'alice.johnson@okicici';
+        
+        document.getElementById('user-2').value = 'Bob Smith';
+        document.getElementById('upi-2').value = 'bob.smith@okhdfc';
+        
+        document.getElementById('user-3').value = 'Carol Davis';
+        document.getElementById('upi-3').value = 'carol.davis@oksbi';
+        
+        document.getElementById('user-4').value = 'David Wilson';
+        document.getElementById('upi-4').value = 'david.wilson@okaxis';
+      }, 100);
+    }
+
+    // Uncomment the line below to add sample data on page load
+    // addSampleData();
+  </script>
+</body>
+</html>

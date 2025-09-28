@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Wallet Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --success: #27ae60;
+      --danger: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --gray: #95a5a6;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 30px 20px;
+      border-radius: 10px 10px 0 0;
+      box-shadow: var(--shadow);
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    header h1 i {
+      font-size: 1.8rem;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .balance-card {
+      text-align: center;
+      background: linear-gradient(135deg, #3498db, #2c3e50);
+      color: white;
+    }
+
+    .balance-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .balance-amount {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .balance-change {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 15px;
+    }
+
+    .change-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .change-value {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .change-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-icon i {
+      position: absolute;
+      left: 15px;
+      color: var(--gray);
+    }
+
+    .input-with-icon input {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-with-icon input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background-color: var(--success);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #219653;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #c0392b;
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .transaction-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .transaction-item:last-child {
+      border-bottom: none;
+    }
+
+    .transaction-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .transaction-icon.income {
+      background-color: var(--success);
+    }
+
+    .transaction-icon.expense {
+      background-color: var(--danger);
+    }
+
+    .transaction-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .transaction-type {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .transaction-date {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .transaction-amount {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .income-amount {
+      color: var(--success);
+    }
+
+    .expense-amount {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 10px;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .balance-change {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .balance-amount {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-wallet"></i> Professional Wallet Manager</h1>
+      <p>Manage your finances with ease and precision</p>
+    </header>
+    
+    <div class="card balance-card">
+      <div class="balance-label">CURRENT BALANCE</div>
+      <div class="balance-amount" id="balance">₹0.00</div>
+      <div class="balance-change">
+        <div class="change-item">
+          <div class="change-value" id="total-income">₹0.00</div>
+          <div class="change-label">Total Income</div>
+        </div>
+        <div class="change-item">
+          <div class="change-value" id="total-expenses">₹0.00</div>
+          <div class="change-label">Total Expenses</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="form-group">
+        <label for="amount">Transaction Amount</label>
+        <div class="input-with-icon">
+          <i class="fas fa-rupee-sign"></i>
+          <input type="number" id="amount" placeholder="Enter amount">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="description">Description (Optional)</label>
+        <div class="input-with-icon">
+          <i class="fas fa-pen"></i>
+          <input type="text" id="description" placeholder="Add a note">
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="addMoney()">
+          <i class="fas fa-plus-circle"></i> Add Money
+        </button>
+        <button class="btn btn-secondary" onclick="withdrawMoney()">
+          <i class="fas fa-minus-circle"></i> Withdraw Money
+        </button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="section-title"><i class="fas fa-history"></i> Transaction History</h2>
+      <div class="transaction-list" id="history">
+        <div class="empty-state">
+          <i class="fas fa-receipt"></i>
+          <p>No transactions yet</p>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Professional Wallet Manager &copy; 2023 | Secure Financial Management</p>
+    </footer>
+  </div>
+
+  <script>
+    let balance = 0;
+    let totalIncome = 0;
+    let totalExpenses = 0;
+    const historyDiv = document.getElementById('history');
+    let transactions = [];
+
+    function updateBalance() {
+      document.getElementById('balance').textContent = `₹${balance.toFixed(2)}`;
+      document.getElementById('total-income').textContent = `₹${totalIncome.toFixed(2)}`;
+      document.getElementById('total-expenses').textContent = `₹${totalExpenses.toFixed(2)}`;
+    }
+
+    function addTransaction(type, amount, description = '') {
+      const transaction = {
+        id: Date.now(),
+        type,
+        amount,
+        description,
+        date: new Date()
+      };
+      
+      transactions.unshift(transaction);
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      if (transactions.length === 0) {
+        historyDiv.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-receipt"></i>
+            <p>No transactions yet</p>
+          </div>
+        `;
+        return;
+      }
+      
+      historyDiv.innerHTML = '';
+      
+      transactions.forEach(transaction => {
+        const transactionDiv = document.createElement('div');
+        transactionDiv.className = 'transaction-item';
+        
+        const isIncome = transaction.type === 'Added';
+        const iconClass = isIncome ? 'income' : 'expense';
+        const amountClass = isIncome ? 'income-amount' : 'expense-amount';
+        const icon = isIncome ? 'fa-arrow-down' : 'fa-arrow-up';
+        
+        const now = transaction.date;
+        const date = now.toLocaleDateString();
+        const time = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        transactionDiv.innerHTML = `
+          <div class="transaction-info">
+            <div class="transaction-icon ${iconClass}">
+              <i class="fas ${icon}"></i>
+            </div>
+            <div class="transaction-details">
+              <div class="transaction-type">${transaction.type} ${transaction.description ? `- ${transaction.description}` : ''}</div>
+              <div class="transaction-date">${date} ${time}</div>
+            </div>
+          </div>
+          <div class="transaction-amount ${amountClass}">${isIncome ? '+' : '-'}₹${transaction.amount.toFixed(2)}</div>
+        `;
+        
+        historyDiv.appendChild(transactionDiv);
+      });
+    }
+
+    function addMoney() {
+      const amountInput = document.getElementById('amount');
+      const descriptionInput = document.getElementById('description');
+      const amount = parseFloat(amountInput.value);
+      const description = descriptionInput.value.trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid amount to add.');
+        return;
+      }
+
+      balance += amount;
+      totalIncome += amount;
+      updateBalance();
+      addTransaction('Added', amount, description);
+      
+      amountInput.value = '';
+      descriptionInput.value = '';
+      amountInput.focus();
+    }
+
+    function withdrawMoney() {
+      const amountInput = document.getElementById('amount');
+      const descriptionInput = document.getElementById('description');
+      const amount = parseFloat(amountInput.value);
+      const description = descriptionInput.value.trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid amount to withdraw.');
+        return;
+      }
+
+      if (amount > balance) {
+        alert('Insufficient balance!');
+        return;
+      }
+
+      balance -= amount;
+      totalExpenses += amount;
+      updateBalance();
+      addTransaction('Withdrawn', amount, description);
+      
+      amountInput.value = '';
+      descriptionInput.value = '';
+      amountInput.focus();
+    }
+
+    // Add some sample transactions for demo
+    function addSampleTransactions() {
+      addTransaction('Added', 5000, 'Initial deposit');
+      addTransaction('Withdrawn', 1500, 'Grocery shopping');
+      addTransaction('Added', 3000, 'Salary');
+      addTransaction('Withdrawn', 800, 'Dinner');
+      
+      balance = 5000 + 3000 - 1500 - 800;
+      totalIncome = 5000 + 3000;
+      totalExpenses = 1500 + 800;
+      updateBalance();
+    }
+
+    // Uncomment the line below to add sample transactions on page load
+    // addSampleTransactions();
+  </script>
+</body>
+</html>

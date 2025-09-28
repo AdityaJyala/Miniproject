@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Expense Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            
+            background-image:url("https://images.unsplash.com/photo-1731432245325-d820144afe4a?q=80&w=2942&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        }
+        .container {
+            max-width: 950px;
+            margin: 55px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1.5s;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #301174;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #4a4a4a;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: #301174;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #301174;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            font-size: 1rem;
+            margin: 10px 0;
+            padding-left: 20px;
+            text-indent: -20px;
+            position: relative;
+        }
+        ul li::before {
+            content: "✔";
+            color: #301174;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        p {
+            font-size: 1rem;
+            margin: 10px 0;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        .highlight {
+            color: #5d2a7d;
+            font-weight: bold;
+        }
+        a {
+            color: #f44336;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .cta {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .cta button {
+            background: linear-gradient(to right, #301174, #7c4f9e);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>About This Expense Tracker</h1>
+        <h3>Welcome to <span class="highlight">Expense Tracker</span>, This is a group project created by Aditya Jyala and Yash Chandola of BCA (3rd sem) at Graphic Era Hill University. It is a simple yet powerful tool designed to help you manage your finances effectively.</h3>
+
+        <h2>What It Does</h2>
+        <p>With Expense Tracker, you can:</p>
+        <ul>
+            <li><strong>Track Your Income and Expenses:</strong> Gain a clear understanding of your financial health by logging your income and expenses in one place.</li>
+            <li><strong>Visualize Spending:</strong> Use charts and graphs to see where your money goes, helping you identify spending patterns and control unnecessary expenses.</li>
+            <li><strong>Date Range Filters:</strong> Analyze your finances for specific periods, such as last month, this year, or custom date ranges.</li>
+            <li><strong>Interactive Dashboard:</strong> Access a dynamic dashboard with quick summaries of your income, expenses, balance, and total transactions.</li>
+        </ul>
+
+        <h2>Why Use It</h2>
+        <p>Managing finances can feel overwhelming, but this tool simplifies the process. By providing clear insights into your financial habits, Expense Tracker helps you:</p>
+        <ul>
+            <li>Budget wisely</li>
+            <li>Save more</li>
+            <li>Achieve your financial goals</li>
+        </ul>
+
+        <h2>Key Features</h2>
+        <ul>
+            <li><strong>Doughnut Charts:</strong> Break down your expenses by categories like rent, food, and transportation.</li>
+            <li><strong>Bar Charts:</strong> Compare income and expenses over time to track trends.</li>
+            <li><strong>User-Friendly Design:</strong> Clean and intuitive interface for easy navigation.</li>
+            <li><strong>Secure Data Handling:</strong> Your data is stored safely, ensuring your privacy.</li>
+        </ul>
+
+        <h2>Who It's For</h2>
+        <p>This Expense Tracker is perfect for:</p>
+        <ul>
+            <li>Individuals looking to budget their personal finances</li>
+            <li>Freelancers and small business owners managing expenses and income</li>
+            <li>Anyone who wants to achieve better financial awareness and control</li>
+        </ul>
+
+        <div class="cta">
+            <h3>Start tracking your expenses today and take control of your financial future!</h3>
+            <button onclick="window.location.href='dashboard.html'">Get Started</button>
+        </div>
+    </div>
+</body>
+</html>
